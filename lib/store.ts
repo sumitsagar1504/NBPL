@@ -19,7 +19,19 @@ export const demo = !configured;
 const demoWritable = demo && process.env.NODE_ENV === "development";
 export const localAdmin = demoWritable;
 let pool: Pool | undefined;
-const database = () => (pool ??= new Pool({ connectionString: db, max: 3 }));
+const database = () => {
+  if (pool) return pool;
+  const conn = new URL(db!);
+  const sslDisable = conn.searchParams.get("sslmode") === "disable";
+  if (!sslDisable && conn.searchParams.has("sslmode")) {
+    conn.searchParams.set("uselibpqcompat", "true");
+  }
+  return (pool = new Pool({
+    connectionString: conn.toString(),
+    max: 3,
+    ...(sslDisable ? {} : { ssl: { rejectUnauthorized: false } }),
+  }));
+};
 const localPath = path.join(
   process.cwd(),
   ".nbpl",
