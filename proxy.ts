@@ -3,8 +3,12 @@ import { NextResponse, type NextRequest } from "next/server";
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL,
-    key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key || !process.env.DATABASE_URL) return response;
+    key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+    db =
+      process.env.DATABASE_URL ||
+      process.env.POSTGRES_URL ||
+      process.env.POSTGRES_PRISMA_URL;
+  if (!url || !key || !db) return response;
   const client = createServerClient(url, key, {
     cookies: {
       getAll: () => request.cookies.getAll(),

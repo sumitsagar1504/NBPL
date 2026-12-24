@@ -10,7 +10,10 @@ import type { Audit, Data, Encounter, Rubber } from "./tournament";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-const db = process.env.DATABASE_URL;
+const db =
+  process.env.DATABASE_URL ||
+  process.env.POSTGRES_URL ||
+  process.env.POSTGRES_PRISMA_URL;
 export const configured = Boolean(url && key && db);
 export const demo = !configured;
 const demoWritable = demo && process.env.NODE_ENV === "development";
