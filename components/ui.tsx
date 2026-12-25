@@ -36,7 +36,7 @@ export function Brand({ data }: { data: Data }) {
     <Link className="brand" href="/">
       <Image
         unoptimized
-        src={data.settings.logo || "/nbpl.svg"}
+        src={data.settings.logo || "/nbpl-logo.png"}
         alt=""
         width="48"
         height="48"

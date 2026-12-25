@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: { default: "Nalanda Badminton Premier League", template: "%s | NBPL" },
   description:
     "Official home of the Nalanda Badminton Premier League in Bihar Sharif. Follow fixtures, live scores, results and standings.",
-  icons: { icon: "/nbpl.svg" },
+  icons: { icon: "/nbpl-logo.png" },
   openGraph: {
     type: "website",
     title: "Nalanda Badminton Premier League",

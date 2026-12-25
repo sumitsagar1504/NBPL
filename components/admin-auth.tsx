@@ -26,7 +26,13 @@ export default function AdminAuth({
   } = useForm<{ email: string; password: string }>();
   return (
     <div className="login-panel">
-      <Image unoptimized src="/nbpl.svg" width="55" height="55" alt="NBPL" />
+      <Image
+        unoptimized
+        src="/nbpl-logo.png"
+        width="55"
+        height="55"
+        alt="NBPL"
+      />
       <h1>{recovery ? "Reset password" : "Administrator"}</h1>
       {demo ? (
         <>

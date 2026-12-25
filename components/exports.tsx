@@ -177,7 +177,7 @@ export function ExportPanel({
         <div className="export-brand">
           <Image
             unoptimized
-            src={logo || "/nbpl.svg"}
+            src={logo || "/nbpl-logo.png"}
             width="37"
             height="37"
             alt=""

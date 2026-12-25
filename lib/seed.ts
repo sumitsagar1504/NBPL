@@ -37,7 +37,7 @@ export const seed: Data = {
     organizer: "",
     contact: "",
     social: "",
-    logo: "/nbpl.svg",
+    logo: "/nbpl-logo.png",
     sponsor: "",
     rules: "",
     status: "upcoming",
